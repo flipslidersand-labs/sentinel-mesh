@@ -1,0 +1,28 @@
+# Dependabot PR promoter: every hour, looks at PRs labelled by dependabot-auto-merge.yml
+# (dependabot/patch-pending: no wait, dependabot/minor-pending: 24h wait) and squash-merges
+# the ones whose checks are all green, that are mergeable and up to date, and whose commits
+# are all authored by Dependabot. Red or behind PRs get a label and are left for a human.
+# Usage: https://github.com/flipslidersand-labs/qa-workflows#readme
+name: Dependabot Auto-merge (minor, 24h wait)
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    # The reusable workflow has no job-level permissions, so the caller declares them.
+    permissions:
+      contents: write
+      pull-requests: write
+    # Pinned to a commit on qa-workflows main (2026-12-24), same as the other reusables in this repo.
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge-minor.yml@57cf9341330c664797847b36f5cad0094228e364
+    with:
+      # Rollout step 1: every run (schedule and manual) only logs the decision for each PR.
+      # Nothing is merged and no label is changed. Going live is a separate one-line PR
+      # that sets this to false after the logged decisions have been checked.
+      dry-run: true

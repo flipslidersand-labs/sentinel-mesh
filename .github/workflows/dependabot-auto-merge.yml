@@ -1,0 +1,24 @@
+# Dependabot PR triage: labels each Dependabot PR by update type.
+#   patch            -> dependabot/patch-pending
+#   minor            -> dependabot/minor-pending
+#   major, 0.x minor -> dependabot/major (manual review, never auto-merged)
+# This workflow only adds labels. Merging is done by dependabot-auto-merge-minor.yml.
+# Usage: https://github.com/flipslidersand-labs/qa-workflows#readme
+name: Dependabot Auto-merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  triage:
+    if: github.actor == 'dependabot[bot]'
+    # The reusable workflow has no job-level permissions, so the caller declares them.
+    permissions:
+      contents: write
+      pull-requests: write
+    # Pinned to a commit on qa-workflows main (2026-12-24), same as the other reusables in this repo.
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge.yml@57cf9341330c664797847b36f5cad0094228e364
