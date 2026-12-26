@@ -19,8 +19,9 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    # Pinned to a commit on qa-workflows main (2026-12-24), same as the other reusables in this repo.
-    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge-minor.yml@57cf9341330c664797847b36f5cad0094228e364
+    # Pinned to a commit on qa-workflows main (2026-12-26), same as the other reusables in this repo.
+    # Kept on the same commit as dependabot-auto-merge.yml (the triage caller).
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge-minor.yml@3f017a8a664404ace7bd6fc075dbfa41ad2474a8
     with:
       # Rollout step 1: every run (schedule and manual) only logs the decision for each PR.
       # Nothing is merged and no label is changed. Going live is a separate one-line PR
