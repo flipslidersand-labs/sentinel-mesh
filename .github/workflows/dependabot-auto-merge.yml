@@ -2,7 +2,8 @@
 #   patch            -> dependabot/patch-pending
 #   minor            -> dependabot/minor-pending
 #   major, 0.x minor -> dependabot/major (manual review, never auto-merged)
-# This workflow only adds labels. Merging is done by dependabot-auto-merge-minor.yml.
+# This workflow only changes labels (adds the decision label, removes the previous one).
+# Merging is done by dependabot-auto-merge-minor.yml.
 # Usage: https://github.com/flipslidersand-labs/qa-workflows#readme
 name: Dependabot Auto-merge
 
@@ -22,5 +23,7 @@ jobs:
       pull-requests: write
     # Pinned to a commit on qa-workflows main (2026-12-26), same as the other reusables in this repo.
     # This commit checks 0.x minors per dependency, so a grouped PR that contains one
-    # is labelled dependabot/major (flipslidersand-labs/qa-workflows#322).
-    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge.yml@3f017a8a664404ace7bd6fc075dbfa41ad2474a8
+    # is labelled dependabot/major (flipslidersand-labs/qa-workflows#322). When the decision
+    # for a PR changes, it also removes the previous decision label
+    # (flipslidersand-labs/qa-workflows#325).
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge.yml@39ee25c23e852e652f252d913641a7a334624e42
