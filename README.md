@@ -569,6 +569,11 @@ bash scripts/deploy-agent.sh --collector 192.0.2.10:50051 <host>
 | 8     | Web UI dashboard (React + Vite)                | ✅ Done |
 | 9     | Multi-node deploy scripts + systemd service    | ✅ Done |
 
+## Analysis / 分析
+
+- [Analysis](docs/analysis.md) (Japanese): guidelines for changes, assessment, and improvements / 改修の指針・観点別の評価・改善点
+- [Metrics](docs/metrics.csv): weekly commits, pull requests, and issues / 週ごとのコミット・PR・Issue など
+
 ## License
 
 MIT
