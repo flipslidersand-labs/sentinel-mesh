@@ -1,0 +1,3 @@
+# betterleaks が作り物の値として無視する値の fingerprint(SHA-256)。テストの固定値だけを書く。
+# generic-credential-uri go-collector/internal/aggregator/aggregator_test.go:531
+e1e748fd3cd8c6cb8f19c746a76c041d0f4a8a7fa90097bce2b25469d05e2112
