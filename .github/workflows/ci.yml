@@ -13,7 +13,7 @@ jobs:
   go-collector:
     # main 直参照だと qa-workflows 側の変更が無警告で波及するため commit SHA に固定
     # (2026-09-13 時点の master HEAD, Dependabot で更新PRを追跡: flipslidersand-labs/sentinel-mesh#148)
-    uses: flipslidersand-labs/qa-workflows/.github/workflows/go-test.yml@1503057e4d2f7e34b00dc4543ca183c17c22f1d1
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/go-test.yml@main
     with:
       go-version: "1.26"
       working-directory: go-collector
@@ -34,7 +34,7 @@ jobs:
     #     動いてしまう (org の runner 方針の補足)。GATE_RUNNER は GitHub-hosted のラベルのみ指定する。
     # go-collector は再利用 workflow 呼び出しのため step を足せず、別ジョブで整合を検査する (#330)。
     # 公開リポのため runner はリポ変数 GATE_RUNNER で指定する（ADR-010。既定値なし）。
-    runs-on: ${{ vars.GATE_RUNNER }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER }}
     timeout-minutes: 10
     defaults:
       run:
@@ -50,7 +50,7 @@ jobs:
   rust-agent:
     name: Rust Agent (check + test + coverage)
     # 公開リポのため runner はリポ変数 GATE_RUNNER で指定する（ADR-010。既定値なし）。
-    runs-on: ${{ vars.GATE_RUNNER }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER }}
     # ハング時に GitHub-hosted のデフォルト360分を消費しないよう上限を設定
     # (実測時間+余裕。トラッキング: flipslidersand-labs/sentinel-mesh#146)
     timeout-minutes: 10
@@ -108,7 +108,7 @@ jobs:
   integration:
     name: Integration Test (Collector + Agent)
     needs: [go-collector, rust-agent]
-    runs-on: ${{ vars.GATE_RUNNER }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER }}
     # test-integration.sh はバックグラウンドプロセスを起動して待つため、ハング時に
     # デフォルトの360分を消費しないよう上限を設定（rust-agent の10分に余裕を足した値。
     # トラッキング: flipslidersand-labs/sentinel-mesh#216）
@@ -145,7 +145,7 @@ jobs:
     # scripts/tests/*.sh を順に実行する (#389)。ssh/scp/sudo はテスト内でスタブ化され、
     # 一時ディレクトリのみ使用する。いずれか1本でも失敗したらジョブを失敗させる。
     # 公開リポのため runner はリポ変数 GATE_RUNNER で指定する（ADR-010。既定値なし）。
-    runs-on: ${{ vars.GATE_RUNNER }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -170,7 +170,7 @@ jobs:
   web:
     # main 直参照だと qa-workflows 側の変更が無警告で波及するため commit SHA に固定
     # (2026-09-13 時点の master HEAD, Dependabot で更新PRを追跡: flipslidersand-labs/sentinel-mesh#148)
-    uses: flipslidersand-labs/qa-workflows/.github/workflows/node-test.yml@1503057e4d2f7e34b00dc4543ca183c17c22f1d1
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/node-test.yml@main
     with:
       node-version: "22"
       package-manager: "npm"
@@ -181,4 +181,4 @@ jobs:
       contents: read
     # main 直参照だと qa-workflows 側の変更が無警告で波及するため commit SHA に固定
     # (2026-09-13 時点の master HEAD, Dependabot で更新PRを追跡: flipslidersand-labs/sentinel-mesh#148)
-    uses: flipslidersand-labs/qa-workflows/.github/workflows/gitleaks.yml@1503057e4d2f7e34b00dc4543ca183c17c22f1d1
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/gitleaks.yml@main

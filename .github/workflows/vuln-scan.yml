@@ -28,7 +28,7 @@ jobs:
   govulncheck:
     name: Vuln scan (go-collector, non-blocking)
     # 公開リポのため runner はリポ変数 GATE_RUNNER で指定する（ADR-010。既定値なし）。
-    runs-on: ${{ vars.GATE_RUNNER }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER }}
     continue-on-error: true
     timeout-minutes: 15
     defaults:
@@ -66,7 +66,7 @@ jobs:
 
   cargo-deny:
     name: Vuln scan (rust-agent, non-blocking)
-    runs-on: ${{ vars.GATE_RUNNER }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER }}
     continue-on-error: true
     timeout-minutes: 30
     defaults:
@@ -104,7 +104,7 @@ jobs:
 
   npm-audit:
     name: Vuln scan (web, non-blocking)
-    runs-on: ${{ vars.GATE_RUNNER }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER }}
     continue-on-error: true
     timeout-minutes: 10
     defaults:
@@ -112,7 +112,7 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - name: Scan web

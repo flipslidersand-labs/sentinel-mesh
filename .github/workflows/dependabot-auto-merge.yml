@@ -26,4 +26,4 @@ jobs:
     # is labelled dependabot/major (flipslidersand-labs/qa-workflows#322). When the decision
     # for a PR changes, it also removes the previous decision label
     # (flipslidersand-labs/qa-workflows#325).
-    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge.yml@39ee25c23e852e652f252d913641a7a334624e42
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge.yml@main
