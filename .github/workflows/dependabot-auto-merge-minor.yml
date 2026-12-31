@@ -23,7 +23,7 @@ jobs:
     # Kept on the same commit as dependabot-auto-merge.yml (the triage caller).
     # This commit never merges a PR labelled dependabot/major or dependabot/security-review,
     # even if a pending label is still on it (flipslidersand-labs/qa-workflows#325).
-    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge-minor.yml@39ee25c23e852e652f252d913641a7a334624e42
+    uses: flipslidersand-labs/qa-workflows/.github/workflows/dependabot-auto-merge-minor.yml@main
     with:
       # Rollout step 1: every run (schedule and manual) only logs the decision for each PR.
       # Nothing is merged and no label is changed. Going live is a separate one-line PR
